@@ -64,9 +64,12 @@ def set_canonical(s, url):
 
 def con_analytics(s):
     # GA4 + eventos clave (aprobado por Marvin 26 oct). No cambia el contenido de la edición.
-    if "googletagmanager.com/gtag" in s: return s
+    # Si ya tiene GA4, solo se refresca el rastreador de eventos (por si site.js cambió).
     track = open("assets/js/site.js", encoding="utf-8").read().split("(function(){\n  // Eventos clave", 1)
     js = "<script>(function(){\n  // Eventos clave" + track[1] + "</script>" if len(track) == 2 else ""
+    if "googletagmanager.com/gtag" in s:
+        s2 = re.sub(r"<script>\(function\(\)\{\n  // Eventos clave.*?</script>", lambda m: js, s, count=1, flags=re.S)
+        return s2
     return s.replace("</head>", GA_SNIPPET + "\n" + js + "\n</head>", 1)
 
 def numero(s):
@@ -137,7 +140,7 @@ def construir():
     def botones(d, n, slug, cls_leer, cls_desc):
         f = descarga(n)
         b = f'<a class="{cls_leer}" href="/revista/{slug}/">Leer la revista →</a>'
-        if f: b += f' <a class="{cls_desc}" href="/revista/descargas/{f}" download="{f}">⬇ Descargar</a>'
+        if f: b += f' <a class="{cls_desc}" href="/revista/descargas/{f}" download="{f}" data-edicion="Edición n.º {n}">⬇ Descargar</a>'
         return b
 
     d0, n0, s0 = eds[0]

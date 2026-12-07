@@ -205,6 +205,9 @@ p{margin:0}
     else if (/^tel:/.test(h)) ev = 'llamada_click';
     else if (/^mailto:/.test(h)) ev = 'correo_click';
     if (ev) gtag('event', ev, {link_url: a.href, page_path: location.pathname});
+    // Revista: descarga de una edición (parámetro «edicion» igual que en revista_pagina).
+    var m = /\/revista\/descargas\/.*Edicion-(\d+)/i.exec(h);
+    if (m) gtag('event', 'revista_descarga', {edicion: a.getAttribute('data-edicion') || ('Edición n.º ' + parseInt(m[1], 10)), link_url: a.href, page_path: location.pathname});
   }, true);
 })();
 </script>
