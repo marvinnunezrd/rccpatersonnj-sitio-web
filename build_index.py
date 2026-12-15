@@ -302,6 +302,17 @@ HTML = head(
     <div class="agenda-list">{agenda_items_html}
     </div>
     <p class="agenda-sync-note">Esta agenda se sincroniza con el calendario público oficial de la RCC Paterson. Horarios y sedes sujetos a confirmación final por el Comité Diocesano.</p>
+    <!-- Novena de Navidad 2026: se oculta sola después del 24 dic (regla: solo contenido vigente). -->
+    <div class="featured-banner revista-banner" id="novena-2026" data-hasta="2026-12-24" style="margin-top:48px;">
+      <img src="assets/img/novena/novena-navidad-2026-portada.webp" alt="Novena de Navidad 2026 de la Renovación Carismática Católica de la Diócesis de Paterson" width="480" height="600" loading="lazy" style="width:240px;border-radius:10px;">
+      <div>
+        <span class="eyebrow">16 al 24 de diciembre · En línea</span>
+        <h2>Novena de Navidad 2026</h2>
+        <p>Recemos juntos la Novena en familia o con tu grupo de oración. Cada día tiene su tema, su Evangelio, sus oraciones y su villancico.</p>
+        <a class="btn btn-outline" href="/novena-navidad-2026/">Rezar la Novena →</a>
+      </div>
+    </div>
+    <script>(function(){{var e=document.getElementById("novena-2026");if(!e)return;var d=new Date(),p=function(n){{return(n<10?"0":"")+n}};if(d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())>e.getAttribute("data-hasta"))e.style.display="none";}})();</script>
     <div class="featured-banner revista-banner" style="margin-top:48px;">
       <img src="revista/og-portada.jpg" alt="Portada de la edición más reciente de El Carismático de Paterson" width="1200" height="630" loading="lazy" style="width:300px;border-radius:10px;">
       <div>

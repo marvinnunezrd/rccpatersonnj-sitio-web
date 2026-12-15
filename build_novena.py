@@ -1,17 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-NOVENA DE NAVIDAD 2026 — guía de los 9 días (16 al 24 de diciembre), en línea.
+NOVENA DE NAVIDAD 2026 — guía para rezar los 9 días (16 al 24 de diciembre), en línea, SIN transmisión en vivo.
 
 Uso:  python build_novena.py
 Resultado: novena-navidad-2026/index.html  (+ entrada en sitemap.xml)
 
-Fuente de temas y villancicos: encargo de Marvin (15 dic 2026).
-Letras y coros: Google Doc «Letras y coros — 10 villancicos de posada»
-(16q1-eDeTEHZJc0yeq3Jlur2apIX_zvbffnQaVOLlZhE), transcripción automática.
-POR CONFIRMAR antes de publicar (ver PENDIENTES):
-  - Día 8, «Esta Noche Dios Llega», estrofa 5: falta el 4.º verso (no captado) — NO se publica.
-  - Palabras que en el documento iban entre corchetes (no se oían con claridad).
-  - Plataforma y hora de la transmisión (TRANSMISION).
+Fuentes (verificadas el 15 dic 2026):
+- Temas por día: encargo de Marvin (15 dic 2026), = Evangelio de la Misa de cada día.
+- Orden de cada día: lámina «Cómo rezarla» del carrusel de 3. Diseño (vela · Evangelio · canto · intenciones)
+  + estructura pedida por Marvin (persignarse, Padre Nuestro y Ave María completos); villancico al final del día.
+- Oraciones: Compendio del Catecismo de la Iglesia Católica, Apéndice «Oraciones comunes» (vatican.va).
+- Evangelio: citas del Leccionario según bible.usccb.org/es (Lecturas diarias, verificadas). TEXTO COMPLETO tomado de
+  «La Sagrada Biblia», traducción católica de la Vulgata por Félix Torres Amat (Tomo XIII, 1836), DOMINIO PÚBLICO
+  (Torres Amat murió en 1847), transcripción de Wikisource (es.wikisource.org/wiki/La_Sagrada_Biblia_(XIII)).
+  Copiado con verificación SHA-256; se conserva la ortografía de 1836 y solo se corrigieron errores evidentes de
+  transcripción (engendro→engendró ×12, engcedró/engéndró, Zachàrias→Zachârías, inerédulos→incrédulos,
+  pondré→podré, enla/delas, se turbo→turbó, recobro→recobró, divulgaronse, Altisimo, «¿ Quién», Vida/Siglos).
+- Villancicos: video «Cantos para Posadas Católicas · 10 Canciones», canal CANTOS DEL CIELO (YouTube,
+  oexHW6ZJUMY). Se incrusta el tramo de cada canción (start/end), verificado con los subtítulos del video.
+  El canal indica «Todos los derechos reservados»: por eso NO se publican las letras.
 """
 import sys, os, json
 sys.path.insert(0, ".")
@@ -20,658 +27,104 @@ from common import head, footer, TAIL, SITE_URL
 R = "../"
 OUT = "novena-navidad-2026"
 URL = f"{SITE_URL}/{OUT}/"
+VIDEO = "oexHW6ZJUMY"
 
-# Plataforma y hora de la transmisión. None = todavía por confirmar (se muestra un aviso genérico).
-TRANSMISION = None   # ej.: "Cada noche a las 7:30 p.m., en vivo por el Facebook de la RCC Paterson"
+EVANGELIOS = json.loads(r"""{"1": [[19, "Y Juan llamando á dos de ellos, enviólos á Jesus para que le hiciesen esta pregunta: ¿Eres tú aquel que ha de venir á salvar al mundo, ó debemos esperar á otro?"], [20, "Llegados á él los tales, le dijeron: Juan el Bautista nos ha enviado á tí para preguntarte: ¿Eres tú aquel que ha de venir, ó debemos esperar á otro?"], [21, "(En la misma hora curó Jesus á muchos de sus enfermedades y llagas, y de espíritus malignos, y dió vista á muchos ciegos.)"], [22, "Respondióles pues diciendo: Id y contad a Juan las cosas que habeis oido y visto: cómo los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan, á los pobres se les anuncia el Evangelio:"], [23, "y bienaventurado aquel que no se escandalizáre de mi proceder."]], "2": [[1, "Genealogía de Jesu-Christo, hijo de David, hijo de Abraham."], [2, "Abraham engendró á Isaac. Isaac engendró á Jacob. Jacob engendró á Júdas, y á sus hermanos."], [3, "Júdas engendró de Thamar á Pharés y á Zara. Pharés engendró á Esron. Esron engendró á Aram."], [4, "Aram engendró á Aminadab. Aminadab engendró á Naasson. Naasson engendró á Salmon."], [5, "Salmon engendró de Rahab á Booz. Booz engendró de Ruth á Obed. Obed engendró á Jessé. Jessé engendró al rey David."], [6, "El rey David engendró á Salomon de la que fue muger de Urías."], [7, "Salomon engendró á Roboam. Roboam engendró á Abías. Abías engendró á Asá."], [8, "Asá engendró á Josaphat. Josaphat engendró á Joram. Joram engendró á Ozías."], [9, "Ozías engendró á Joatham. Joatham engendró á Acház. Acház engendró á Ezechîas."], [10, "Ezechîas engendró á Manassés. Manassés engendró á Amon. Amon engendró á Josias."], [11, "Josías engendró á Jechónias y á sus hermanos cerca del tiempo de la trasportacion de los judíos á Babylonia."], [12, "Y despues que fueron trasportados á Babylonia: Jechónias engendró á Salathiel. Salathiel engendró á Zorobabel."], [13, "Zorobabel engendró á Abiud. Abiud engendró á Eliacim. Eliacim engendró á Azor."], [14, "Azor engendró á Sadoc. Sadoc engendró á Achîm. Achîm engendró á Eliud."], [15, "Eliud engendró á Eleazar. Eleazar engendró á Mathan. Mathan engendró á Jacob."], [16, "Y Jacob engendró á Joseph, el esposo de María, de la cual nació Jesus, por sobrenombre Christo."], [17, "Así son catorce todas las generaciones desde Abraham hasta David; y las de David hasta la trasportacion de los judios á Babylonia catorce generaciones; y tambien catorce las generaciones desde la trasportacion á Babylonia hasta Christo."]], "3": [[18, "Pero el nacimiento de Christo fue de esta manera: Estando desposada su madre María con Joseph, sin que antes hubiesen estado juntos, se halló que habia concebido en su seno por obra del Espíritu santo."], [19, "Mas Joseph su esposo, siendo, como era, justo, y no queriendo infamarla, deliberó dejarla secretamente."], [20, "Estando él en este pensamiento, hé aquí que un ángel del Señor le apareció en sueños, diciendo: Joseph hijo de David, no tengas recelo en recibir a María tu esposa en tu casa; porque lo que se ha engendrado en su vientre, es obra del Espíritu santo."], [21, "Así que parirá un hijo, á quien pondrás por nombre Jesus; pues él es el que ha de salvar á su pueblo ó librarle de sus pecados."], [22, "Todo lo cual se hizo en cumplimiento de lo que pronunció el Señor por el Profeta que dice:"], [23, "Sabed que una virgen concebirá y parirá un hijo, á quien pondrán por nombre Emmanuel, que traducido significa Dios con nosotros."], [24, "Con eso Joseph, al despertarse, hizo lo que le mandó el ángel del Señor, y recibió á su esposa."]], "4": [[5, "Siendo Heródes rey de Judea, hubo un sacerdote llamado Zachârías, de la familia sacerdotal de Abia, una de aquellas que servian por turno en el Templo, cuya muger, llamada Elisabeth, era igualmente del linage de Aaron."], [6, "Ambos eran justos á los ojos de Dios, guardando, como guardaban, todos los mandamientos y leyes del Señor irreprensiblemente,"], [7, "y no tenian hijos, porque Elisabeth era estéril, y ambos de avanzada edad."], [8, "Sucedió pues, que sirviendo él las funciones del sacerdocio en órden al culto divino, por su turno, que era el de Abia, le cupo en suerte,"], [9, "segun el estilo que habia entre los sacerdotes, entrar en el Templo del Señor ó lugar llamado Santo,"], [10, "á ofrecer el incienso; y todo el concurso del pueblo estaba orando de parte de á fuera en el átrio durante la oblacion del incienso."], [11, "Entonces se le apareció á Zachârías un ángel del Señor, puesto en pié á la derecha del altar del incienso."], [12, "Con cuya vista se estremeció Zachârías, y quedó sobrecogido de espanto."], [13, "Mas el ángel le dijo: No temas, Zachârías, pues tu oracion ha sido bien despachada: tú verás al Mesías; y tu muger Elisabeth te parirá un hijo, que será su precursor, á quien pondrás por nombre Juan:"], [14, "el cual será para tí objeto de gozo y de júbilo, y muchos se regocijarán en su nacimiento;"], [15, "porque ha de ser grande en la presencia del Señor. No beberá vino ni cosa que pueda embriagar, y será lleno del Espíritu santo ya desde el seno de su madre;"], [16, "y convertirá á muchos de los hijos de Israél al Señor Dios suyo:"], [17, "delante del cual irá él, revestido del espíritu y de la virtud o celo de Elías, para reunir los corazones de los padres ó patriarcas con los de los hijos, y conducir los incrédulos á la prudencia y fé de los antiguos justos, á fin de preparar al Señor un pueblo perfecto."], [18, "Pero Zachârías respondió al ángel: ¿Por dónde podré yo certificarme de eso? porque ya soy yo viejo, y mi muger de edad muy avanzada."], [19, "El ángel replicándole dijo: Yo soy Gabriel, que asisto al trono de Dios, de quien he sido enviado á hablarte, y á traerte esta feliz nueva."], [20, "Y desde ahora quedarás mudo, y no podrás hablar, hasta el dia en que sucedan estas cosas, por cuanto no has creido á mis palabras, las cuales se cumplirán á su tiempo."], [21, "Entre tanto estaba el pueblo esperando á Zachârías, y maravillándose de que se detuviese tanto en el Templo."], [22, "Salido en fin, no podia hablarles palabra: de donde conocieron que habia tenido en el Templo alguna vision. Él procuraba explicarse por señas, y permaneció mudo y sordo."], [23, "Cumplidos los dias de su ministerio, volvió á su casa:"], [24, "poco despues Elisabeth su esposa concibió, y estuvo cinco meses ocultando el preñado, diciendo para consigo:"], [25, "Esto ha hecho el Señor conmigo, ahora que ha tenido á bien borrar mi oprobio de delante de los hombres."]], "5": [[26, "Estando ya Elisabeth en su sexto mes, envió Dios al ángel Gabriel á Nazareth, ciudad de Galilea,"], [27, "á una virgen desposada con cierto varon de la casa de David, llamado Joseph, y el nombre de la virgen era María."], [28, "Y habiendo entrado el ángel á donde ella estaba, le dijo: Dios te salve ¡oh llena de gracia! el Señor es contigo: bendita tú eres entre todas las mugeres."], [29, "Al oir tales palabras la virgen se turbó, y púsose á considerar que significaría una tal salutacion."], [30, "Mas el ángel le dijo: ¡Oh Maria! no temas, porque has hallado gracia en los ojos de Dios."], [31, "Sábete que has de concebir en tu seno, y parirás un hijo, á quien pondrás por nombre Jesus."], [32, "Este será grande, y será llamado Hijo del Altísimo, al cual el Señor Dios dará el trono de su padre David; y reinará en la casa de Jacob eternamente,"], [33, "y su reino no tendrá fin."], [34, "Pero Maria dijo al ángel: ¿Cómo ha de ser eso? pues yo no conozco ni jamás conoceré varon alguno."], [35, "El ángel en respuesta le dijo: El Espíritu santo descenderá sobre ti, y la virtud del Altísimo te cubrirá con su sombra, ó fecundará. Por cuya causa el fruto santo que de tí nacerá, será llamado Hijo de Dios."], [36, "Y ahí tienes á tu parienta Elisabeth, que en su vejez ha concebido tambien un hijo; y la que se llamaba estéril, hoy cuenta ya el sexto mes:"], [37, "porque para Dios nada es imposible."], [38, "Entónces dijo Maria: He aquí la esclava del Señor, hágase en mi segun tu palabra. Y en seguida el ángel desapareciendo se retiró de su presencia."]], "6": [[39, "Por aquellos dias partió María, y se fue apresuradamente a las montañas de Judea á una ciudad de la tribu de Judá;"], [40, "y habiendo entrado en la casa de Zachârías, saludó á Elisabeth."], [41, "Lo mismo fue oir Elisabeth la salutacion de María que la criatura, ó el niño Juan, dió saltos de placer en su vientre; y Elisabeth se sintió llena del Espíritu santo;"], [42, "y exclamando en alta voz, dijo á María: Bendita tú eres entre todas las mugeres, y bendito es el fruto de tu vientre."], [43, "Y ¿de dónde á mi tanto bien que venga la madre de mi Señor á visitarme?"], [44, "Pues lo mismo fue penetrar la voz de tu salutacion en mis oidos, que dar saltos de júbilo la criatura en mi vientre."], [45, "¡Oh bienaventurada tú que has creido! porque se cumplirán sin falta las cosas que se te han dicho de parte del Señor."]], "7": [[46, "Entónces María dijo: Mi alma glorifica al Señor;"], [47, "y mi espíritu está trasportado de gozo en el Dios salvador mio."], [48, "Porque ha puesto los ojos en la bajeza de su esclava: por tanto ya desde ahora me llamarán bienaventurada todas las generaciones."], [49, "Porque ha hecho en mí cosas grandes aquel que es todopoderoso, cuyo nombre es santo;"], [50, "y cuya misericordia se derrama de generacion en generacion sobre los que le temen."], [51, "Hizo alarde del poder de su brazo: deshizo las miras del corazon de los soberbios."], [52, "Derribó del solio á los poderosos, y ensalzó á los humildes."], [53, "Colmó de bienes á los hambrientos, y á los ricos los despidió sin nada."], [54, "Acordándose de su misericordia, acogió á Israél su siervo;"], [55, "segun la promesa que hizo á nuestros padres, á Abraham y á su descendencia por los siglos de los siglos."], [56, "Y detúvose María con Elisabeth cosa de tres meses; y despues se volvió á su casa."]], "8": [[57, "Entre tanto le llegó á Elisabeth el tiempo de su alumbramiento, y dió a luz un hijo."], [58, "Supieron sus vecinos y parientes la gran misericordia que Dios le habia hecho, y se congratulaban con ella."], [59, "El dia octavo vinieron á la circuncision del niño, y llamábanle Zachârías, del nombre de su padre."], [60, "Pero su madre, oponiéndose, dijo: No por cierto, sino que se ha de llamar Juan."], [61, "Dijéronle: ¿No ves que nadie hay en tu familia que tenga ese nombre?"], [62, "Al mismo tiempo preguntaban por señas al padre del niño cómo queria que se le llamase."], [63, "Y él pidiendo la tablilla ó recado de escribir, escribió así: Juan es su nombre. Lo que llenó a todos de admiracion."], [64, "Y al mismo punto recobró el habla y uso de la lengua, y empezó á bendecir á Dios."], [65, "Con lo que un santo temor se apoderó de todas las gentes comarcanas: y divulgáronse todos estos sucesos por todo el pais de las montañas de Judea;"], [66, "y cuantos los oian, los meditaban en su corazon, diciéndose unos á otros: ¿Quién pensais ha de ser este niño? Porque verdaderamente la mano del Señor estaba con él."]], "9": [[67, "Ademas de que Zachârías su padre quedó lleno del Espíritu santo, y profetizó, diciendo:"], [68, "Bendito sea el Señor Dios de Israél, porque ha visitado, y redimido á su pueblo;"], [69, "y nos ha suscitado un poderoso Salvador en la casa de David su siervo:"], [70, "segun lo tenia anunciado por boca de sus santos Profetas, que han florecido en todos los siglos pasados;"], [71, "para librarnos de nuestros enemigos, y de las manos de todos aquellos que nos aborrecen:"], [72, "ejerciendo su misericordia con nuestros padres, y teniendo presente su alianza santa,"], [73, "conforme al juramento con que juró á nuestro padre Abraham que nos otorgaría la gracia"], [74, "de que, libertados de las manos de nuestros enemigos, le sirvamos sin temor,"], [75, "con verdadera santidad y justicia, ante su acatamiento, todos los dias de nuestra vida."], [76, "Y tú ¡oh niño! tú serás llamado el Profeta del Altísimo; porque irás delante del Señor á preparar sus caminos,"], [77, "enseñando la ciencia de la salvacion á su pueblo, para que obtenga el perdon de sus pecados,"], [78, "por las entrañas misericordiosas de nuestro Dios, que ha hecho que ese Sol naciente ha venido á visitarnos de lo alto del cielo,"], [79, "para alumbrar á los que yacen en las tinieblas y en la sombra de la muerte; para enderezar nuestros pasos por el camino de la paz."]]}""")
 
-PENDIENTES = [
-    "Día 8 · Esta Noche Dios Llega · estrofa 5: 4.º verso no captado (omitido)",
-    "Día 6 · Una Luz en el Camino · estrofa 3: «ante el niño que ha de nacer» (ante)",
-    "Día 5 · Caminamos con María · estrofa 2: «la espera se hace fe» (fe)",
-    "Día 5 · Caminamos con María · estrofa 6: «a creer, amar y servir» (servir)",
-    "Día 3 · Posada del Corazón · estrofa 3: «con Jesús, Dios Emmanuel» (Dios)",
-    "Día 7 · Recibamos al Niño Dios · estrofa 5: «Esta noche es bendecida» (es bendecida)",
-    "Plataforma y hora de la transmisión en línea",
-]
+DIAS = json.loads(r"""[{"n": "1", "fecha": "Miércoles 16 de diciembre", "iso": "2026-12-16", "tema": "Jesús, el que esperamos", "lit": "Miércoles de la III semana de Adviento", "cita": "Lucas 7, 19-23", "usccb": "121626", "vill": "Ya Viene el Emmanuel", "ini": 0, "fin": 281}, {"n": "2", "fecha": "Jueves 17 de diciembre", "iso": "2026-12-17", "tema": "Dios escribe nuestra historia", "lit": "Jueves de la III semana de Adviento", "cita": "Mateo 1, 1-17", "usccb": "121726", "vill": "Peregrinos de Esperanza", "ini": 1288, "fin": 1607}, {"n": "3", "fecha": "Viernes 18 de diciembre", "iso": "2026-12-18", "tema": "José, el hombre justo", "lit": "Viernes de la III semana de Adviento", "cita": "Mateo 1, 18-24", "usccb": "121826", "vill": "Posada del Corazón", "ini": 2095, "fin": 2413}, {"n": "4", "fecha": "Sábado 19 de diciembre", "iso": "2026-12-19", "tema": "Dios escucha nuestra oración", "lit": "Sábado de la III semana de Adviento", "cita": "Lucas 1, 5-25", "usccb": "121926", "vill": "Llamando a tu Puerta", "ini": 516, "fin": 696}, {"n": "5", "fecha": "Domingo 20 de diciembre", "iso": "2026-12-20", "tema": "El sí de María", "lit": "IV Domingo de Adviento", "cita": "Lucas 1, 26-38", "usccb": "122026", "vill": "Caminamos con María", "ini": 1835, "fin": 2095}, {"n": "6", "fecha": "Lunes 21 de diciembre", "iso": "2026-12-21", "tema": "Llenos del Espíritu Santo", "lit": "Lunes de la IV semana de Adviento", "cita": "Lucas 1, 39-45", "usccb": "122126", "vill": "Una Luz en el Camino", "ini": 281, "fin": 516}, {"n": "7", "fecha": "Martes 22 de diciembre", "iso": "2026-12-22", "tema": "Un corazón que alaba", "lit": "Martes de la IV semana de Adviento", "cita": "Lucas 1, 46-56", "usccb": "122226", "vill": "Recibamos al Niño Dios", "ini": 2413, "fin": 2678}, {"n": "8", "fecha": "Miércoles 23 de diciembre", "iso": "2026-12-23", "tema": "Dios es misericordioso", "lit": "Miércoles de la IV semana de Adviento", "cita": "Lucas 1, 57-66", "usccb": "122326", "vill": "Esta Noche Dios Llega", "ini": 1607, "fin": 1835}, {"n": "9", "fecha": "Jueves 24 de diciembre · Nochebuena", "iso": "2026-12-24", "tema": "El Sol que nace de lo alto", "lit": "Jueves de la IV semana de Adviento · Misa de la mañana", "cita": "Lucas 1, 67-79", "usccb": "122426", "vill": "Dios Ha Nacido Entre Nosotros", "ini": 988, "fin": 1288}]""")
 
-DIAS = json.loads(r'''[
- {
-  "n": "1",
-  "fecha": "Miércoles 16 de diciembre",
-  "iso": "2026-12-16",
-  "tema": "Jesús, el que esperamos",
-  "villancico": "Ya Viene el Emmanuel",
-  "coro": [
-   "Ya viene el Emmanuel,",
-   "Dios con nosotros está.",
-   "Trae esperanza a los pobres",
-   "y consuelo al que no tiene paz.",
-   "Cantemos con alegría,",
-   "Jesús pronto nacerá."
-  ],
-  "estrofas": [
-   [
-    "Ya se escucha en el camino",
-    "un canto lleno de fe.",
-    "Es María con José",
-    "que nos vienen a enseñar",
-    "que Dios llegará en silencio",
-    "para el mundo iluminar."
-   ],
-   [
-    "La noche guarda el misterio",
-    "del amor que va a nacer.",
-    "En un pesebre sencillo",
-    "Dios se deja conocer.",
-    "Hoy la tierra y el cielo",
-    "se abrazan en un amén."
-   ],
-   [
-    "Que se abran hoy las puertas",
-    "de la casa y del perdón.",
-    "Que Jesús nazca en el mundo",
-    "desde el fondo del corazón.",
-    "Esta noche es bendecida",
-    "por la gracia del Señor."
-   ],
-   [
-    "En la posada cantamos",
-    "como un solo corazón.",
-    "Niños, jóvenes y ancianos",
-    "unidos en la canción.",
-    "Hoy celebramos la vida",
-    "que nos trae la salvación."
-   ],
-   [
-    "María guarda en su pecho",
-    "la promesa del amor.",
-    "José confía en silencio",
-    "en la palabra de Dios.",
-    "Hoy cantamos con alegría",
-    "porque nace el Salvador."
-   ],
-   [
-    "Que esta noche nos transforme,",
-    "que renazca el corazón.",
-    "Que Jesús viva en nosotros",
-    "con justicia y compasión.",
-    "Hoy cantamos en las posadas",
-    "para gloria del Señor."
-   ]
-  ]
- },
- {
-  "n": "2",
-  "fecha": "Jueves 17 de diciembre",
-  "iso": "2026-12-17",
-  "tema": "Dios escribe nuestra historia",
-  "villancico": "Peregrinos de Esperanza",
-  "coro": [
-   "Ábrenos hoy tu corazón,",
-   "que el Rey del cielo quiere entrar.",
-   "Trae esperanza y salvación",
-   "en esta santa Navidad.",
-   "Cantemos juntos con amor,",
-   "Jesús muy pronto nacerá."
-  ],
-  "estrofas": [
-   [
-    "Somos peregrinos del amor,",
-    "caminando en la noche oscura.",
-    "José y María van buscando",
-    "un refugio lleno de ternura.",
-    "Nuestros pasos van cantando",
-    "que Dios ya está por llegar."
-   ],
-   [
-    "Las estrellas nos van guiando",
-    "como luz en el caminar.",
-    "El silencio se hace canto",
-    "en la espera del gran milagro.",
-    "Dios se acerca a nuestra casa",
-    "para en ella habitar."
-   ],
-   [
-    "No hay riqueza ni grandeza,",
-    "solo fe y humildad.",
-    "Pero en un pesebre pobre",
-    "nace el Príncipe de paz.",
-    "Hoy cantamos con el alma",
-    "porque Dios nos viene a amar."
-   ],
-   [
-    "Que esta casa sea su hogar,",
-    "que esta noche sea especial.",
-    "Jesús llega con ternura",
-    "a sanar toda herida.",
-    "Con María y con José",
-    "nuestra fe quiere cantar."
-   ],
-   [
-    "En la posada hay alegría,",
-    "hay oración y comunión.",
-    "Los corazones se preparan",
-    "para recibir al Señor.",
-    "Esta noche Dios se hace niño",
-    "y nos llena de su amor."
-   ],
-   [
-    "Que resuene nuestra voz",
-    "como canto celestial.",
-    "Que Jesús nazca en nosotros",
-    "y en cada hogar de verdad.",
-    "Hoy celebramos su venida",
-    "con fe, gozo y paz."
-   ]
-  ]
- },
- {
-  "n": "3",
-  "fecha": "Viernes 18 de diciembre",
-  "iso": "2026-12-18",
-  "tema": "José, el hombre justo",
-  "villancico": "Posada del Corazón",
-  "coro": [
-   "Haz posada el corazón,",
-   "que Jesús quiere nacer.",
-   "En la fe y en el perdón",
-   "hoy lo puedes recibir.",
-   "Esta noche es de esperanza,",
-   "Dios se queda junto a ti."
-  ],
-  "estrofas": [
-   [
-    "Hoy buscamos una posada,",
-    "no de piedra ni de pan.",
-    "Buscamos un corazón",
-    "que se deje iluminar.",
-    "Dios camina entre su pueblo",
-    "para en él poder morar."
-   ],
-   [
-    "María llama en silencio,",
-    "José cuida con amor.",
-    "No traen oro ni riquezas,",
-    "solo fe en el Señor.",
-    "En la pobreza del mundo",
-    "nace hoy el Salvador."
-   ],
-   [
-    "Cada canto es una súplica,",
-    "cada paso una oración.",
-    "En la noche de las posadas",
-    "Dios escucha el corazón.",
-    "Hoy renace la alegría",
-    "con Jesús, Dios Emmanuel."
-   ],
-   [
-    "Que esta casa sea un signo",
-    "de justicia y de paz.",
-    "Que el amor sea el camino",
-    "para nunca rechazar",
-    "al Dios pobre y sencillo",
-    "que hoy nos viene a salvar."
-   ],
-   [
-    "Niño Dios de manos tiernas,",
-    "ven a nuestro caminar.",
-    "Que aprendamos de tu ejemplo",
-    "a servir y a perdonar.",
-    "Hoy cantamos con el alma",
-    "porque tú nos quieres amar."
-   ],
-   [
-    "Que esta posada nos una",
-    "en familia y comunión.",
-    "Que Jesús reine en el mundo",
-    "desde el fondo del corazón.",
-    "Hoy celebramos su vida",
-    "con fe viva y con canción."
-   ]
-  ]
- },
- {
-  "n": "4",
-  "fecha": "Sábado 19 de diciembre",
-  "iso": "2026-12-19",
-  "tema": "Dios escucha nuestra oración",
-  "villancico": "Llamando a tu Puerta",
-  "coro": [
-   "Ábrenos hoy la puerta,",
-   "que el Señor quiere entrar.",
-   "Trae consigo la esperanza",
-   "y la promesa de paz.",
-   "Cantemos con alegría,",
-   "Jesús va a nacer ya."
-  ],
-  "estrofas": [
-   [
-    "Llamando vamos cantando",
-    "con fe, esperanza y amor.",
-    "Es María con José",
-    "buscando al Salvador.",
-    "En la noche de las posadas",
-    "Dios camina con su pueblo."
-   ],
-   [
-    "No buscamos riquezas,",
-    "ni palacios, ni poder.",
-    "Solo un lugar sencillo",
-    "donde Dios pueda nacer.",
-    "En la pobreza del mundo",
-    "brilla su luz y su fe."
-   ],
-   [
-    "Cada canto es un llamado,",
-    "cada paso es oración.",
-    "En la posada del alma",
-    "Dios encuentra su hogar.",
-    "Hoy celebramos su vida",
-    "con fe viva y con canción."
-   ],
-   [
-    "Que esta casa sea refugio",
-    "para el niño celestial.",
-    "Que el amor sea la ofrenda",
-    "que le podamos brindar.",
-    "Hoy cantamos con el alma",
-    "porque Dios quiere habitar."
-   ],
-   [
-    "María guarda el misterio,",
-    "José confía en Dios.",
-    "Y nosotros caminamos",
-    "con fe firme y con canción.",
-    "Esta noche es diferente",
-    "porque nace el Redentor."
-   ],
-   [
-    "Que esta posada nos una",
-    "en familia y comunión.",
-    "Que Jesús reine en el mundo",
-    "desde el fondo del corazón.",
-    "Hoy cantamos en las posadas",
-    "para gloria del Señor."
-   ]
-  ]
- },
- {
-  "n": "5",
-  "fecha": "Domingo 20 de diciembre",
-  "iso": "2026-12-20",
-  "tema": "El sí de María",
-  "villancico": "Caminamos con María",
-  "coro": [
-   "Abre la puerta, hermano,",
-   "que María va a pasar.",
-   "Trae en su seno al Dios vivo",
-   "que hoy nos quiere abrazar.",
-   "Cantemos con alegría,",
-   "Jesús está por llegar."
-  ],
-  "estrofas": [
-   [
-    "Caminamos con María",
-    "por las calles del amor.",
-    "Lleva en su vientre la vida,",
-    "promesa del Redentor.",
-    "José cuida cada paso",
-    "con silencio y con oración."
-   ],
-   [
-    "La noche se vuelve canto,",
-    "la espera se hace fe.",
-    "Cada casa es esperanza,",
-    "cada paso es un amén.",
-    "Dios se acerca en lo sencillo",
-    "para el mundo renacer."
-   ],
-   [
-    "No hay lugar en las posadas,",
-    "pero hay lugar en el corazón,",
-    "si dejamos que Dios entre",
-    "con humildad y oración.",
-    "Esta noche es diferente",
-    "porque nace la salvación."
-   ],
-   [
-    "Los faroles van brillando",
-    "como estrellas de Belén.",
-    "Cada canto es una ofrenda",
-    "que sube hasta Dios también.",
-    "Nuestra fe se hace camino",
-    "para recibirlo bien."
-   ],
-   [
-    "Que esta casa sea refugio",
-    "para el niño que vendrá.",
-    "Que el amor sea la posada",
-    "donde Dios pueda habitar.",
-    "Hoy cantamos con esperanza",
-    "porque Él nos quiere salvar."
-   ],
-   [
-    "En la fe de los sencillos",
-    "Dios decide hoy nacer.",
-    "Que esta posada nos enseñe",
-    "a creer, amar y servir.",
-    "Jesús llega a nuestras vidas",
-    "para nunca más partir."
-   ]
-  ]
- },
- {
-  "n": "6",
-  "fecha": "Lunes 21 de diciembre",
-  "iso": "2026-12-21",
-  "tema": "Llenos del Espíritu Santo",
-  "villancico": "Una Luz en el Camino",
-  "coro": [
-   "Una luz nos va guiando,",
-   "es Jesús, Emmanuel.",
-   "Nace pobre y nace humilde",
-   "para darnos vida y fe.",
-   "Cantemos en las posadas:",
-   "gloria a Dios, gloria a Él."
-  ],
-  "estrofas": [
-   [
-    "Una luz brilla en la noche",
-    "como estrella de Belén.",
-    "Guía el paso del creyente",
-    "que camina con su fe.",
-    "María avanza en silencio,",
-    "José cuida con su fe."
-   ],
-   [
-    "La esperanza se hace canto",
-    "en la voz del caminante.",
-    "Cada puerta es una espera,",
-    "cada casa es un altar.",
-    "Dios se acerca a su pueblo",
-    "para en él poder morar."
-   ],
-   [
-    "No hay palacios ni riqueza,",
-    "solo fe y sencillez.",
-    "Pero el cielo se arrodilla",
-    "ante el niño que ha de nacer.",
-    "Hoy la noche es bendecida",
-    "por su amor y su poder."
-   ],
-   [
-    "Que esta casa sea posada",
-    "para el Rey del universo.",
-    "Que el amor sea la puerta",
-    "que hoy le podamos abrir.",
-    "Dios se queda entre nosotros",
-    "para siempre compartir."
-   ],
-   [
-    "Niños cantan con alegría,",
-    "ancianos con devoción.",
-    "Toda Iglesia peregrina",
-    "se hace una sola canción.",
-    "Hoy celebramos su venida",
-    "con fe viva y corazón."
-   ],
-   [
-    "Que esta noche nos transforme,",
-    "que renazca el amor.",
-    "Que Jesús viva en el mundo",
-    "desde el fondo del corazón.",
-    "Hoy cantamos en posadas",
-    "para gloria del Señor."
-   ]
-  ]
- },
- {
-  "n": "7",
-  "fecha": "Martes 22 de diciembre",
-  "iso": "2026-12-22",
-  "tema": "Un corazón que alaba",
-  "villancico": "Recibamos al Niño Dios",
-  "coro": [
-   "Ven, Niño Dios, a nacer",
-   "en la casa y el corazón.",
-   "Que tu paz llene la tierra",
-   "y tu amor nuestra canción.",
-   "Hoy te cantan las posadas",
-   "con fe viva y con unión."
-  ],
-  "estrofas": [
-   [
-    "Recibamos al Niño Dios,",
-    "alegría y oración.",
-    "Que nazca en cada familia",
-    "con justicia y con amor.",
-    "Hoy la noche se hace luz",
-    "porque llega el Redentor."
-   ],
-   [
-    "María camina en silencio,",
-    "José confía en el Señor.",
-    "Cada paso es una promesa,",
-    "cada canto una oración.",
-    "Dios se hace pequeño",
-    "para darnos salvación."
-   ],
-   [
-    "Que esta noche sea distinta,",
-    "que renazca la bondad.",
-    "Que aprendamos de tu ejemplo",
-    "a servir y a perdonar.",
-    "Hoy Jesús nace en el mundo",
-    "para darnos libertad."
-   ],
-   [
-    "Los faroles nos acompañan",
-    "como estrellas de Belén.",
-    "Cada casa es una posada",
-    "si dejamos a Dios entrar.",
-    "Hoy cantamos con el alma",
-    "porque Él nos quiere salvar."
-   ],
-   [
-    "Que la fe sea el camino,",
-    "que el amor sea el hogar.",
-    "Que Jesús viva en nosotros",
-    "hoy y siempre, sin final.",
-    "Esta noche es bendecida",
-    "por su gracia y su bondad."
-   ],
-   [
-    "Con María y con José",
-    "caminamos hacia Dios.",
-    "Esta posada nos recuerda",
-    "que Él vive entre nosotros.",
-    "Hoy cantamos con alegría",
-    "porque nació el Señor."
-   ]
-  ]
- },
- {
-  "n": "8",
-  "fecha": "Miércoles 23 de diciembre",
-  "iso": "2026-12-23",
-  "tema": "Dios es misericordioso",
-  "villancico": "Esta Noche Dios Llega",
-  "coro": [
-   "Esta noche Dios llega",
-   "a tu casa y a tu voz.",
-   "Abre puertas, abre el alma,",
-   "que ya viene el Salvador.",
-   "Cantemos todos unidos:",
-   "ha nacido el Redentor."
-  ],
-  "estrofas": [
-   [
-    "Esta noche Dios camina",
-    "por las calles del corazón.",
-    "Va buscando una posada",
-    "donde nacer con amor.",
-    "José cuida cada paso,",
-    "María canta oración."
-   ],
-   [
-    "No hay riquezas ni palacios,",
-    "solo fe y humildad.",
-    "Pero el cielo se arrodilla",
-    "ante su divina paz.",
-    "En un pesebre sencillo",
-    "brilla eterna claridad."
-   ],
-   [
-    "Cada canto es una súplica,",
-    "cada paso una oración.",
-    "En la posada se enciende",
-    "la esperanza del Señor.",
-    "Jesús nace entre los pobres",
-    "para darnos salvación."
-   ],
-   [
-    "Que los niños canten fuerte,",
-    "que los grandes canten más.",
-    "Que el amor sea la ofrenda",
-    "que hoy podamos regalar.",
-    "Dios se hace pequeño",
-    "para enseñarnos a amar."
-   ],
-   [
-    "María guarda el misterio,",
-    "José confía en Dios.",
-    "Y nosotros caminamos",
-    "Esta noche es diferente",
-    "porque nace el amor."
-   ],
-   [
-    "Que esta posada nos una",
-    "en justicia y en perdón.",
-    "Que Jesús reine en el mundo",
-    "desde el fondo del corazón.",
-    "Hoy cantamos con alegría",
-    "porque Dios ya nació."
-   ]
-  ]
- },
- {
-  "n": "9",
-  "fecha": "Jueves 24 de diciembre · Nochebuena",
-  "iso": "2026-12-24",
-  "tema": "El Sol que nace de lo alto",
-  "villancico": "Dios Ha Nacido Entre Nosotros",
-  "coro": [
-   "Dios ha nacido esta noche,",
-   "gloria al cielo y paz al mundo.",
-   "Cantemos todos unidos",
-   "que Jesús es el Señor.",
-   "En las posadas cantamos",
-   "con alegría y con amor."
-  ],
-  "estrofas": [
-   [
-    "Dios ha nacido entre nosotros",
-    "en un pesebre de amor.",
-    "Se hizo pequeño y humilde",
-    "para salvar al mundo hoy.",
-    "María canta en silencio,",
-    "José adora al Salvador."
-   ],
-   [
-    "No hay riquezas ni palacios,",
-    "solo fe y sencillez.",
-    "Pero el cielo se arrodilla",
-    "ante el niño que ha de nacer.",
-    "Hoy la tierra y todo el cielo",
-    "cantan juntos un amén."
-   ],
-   [
-    "Cada canto es una ofrenda,",
-    "cada paso es oración.",
-    "En la noche de las posadas",
-    "Dios se queda en el hogar.",
-    "Hoy celebramos su vida",
-    "con fe viva y corazón."
-   ],
-   [
-    "Que esta casa sea su templo,",
-    "que el amor sea el altar.",
-    "Que Jesús viva en nosotros",
-    "hoy y siempre, sin final.",
-    "Esta noche es bendecida",
-    "por su gracia celestial."
-   ],
-   [
-    "Niño Dios de manos tiernas,",
-    "reina en nuestro caminar.",
-    "Enséñanos con tu ejemplo",
-    "a servir y a perdonar.",
-    "Hoy cantamos con el alma",
-    "porque tú nos quieres amar."
-   ],
-   [
-    "Con María y con José",
-    "hoy te queremos recibir.",
-    "Que esta posada nos enseñe",
-    "a vivir en tu verdad.",
-    "Cantamos llenos de gozo",
-    "porque Dios ya está aquí."
-   ]
-  ]
- }
-]''')
+SENAL = "En el nombre del Padre y del Hijo y del Espíritu Santo. Amén."
+PADRE = ["Padre nuestro que estás en el cielo,", "santificado sea tu Nombre;", "venga a nosotros tu reino;",
+         "hágase tu voluntad", "en la tierra como en el cielo.", "Danos hoy nuestro pan de cada día;",
+         "perdona nuestras ofensas,", "como también nosotros perdonamos", "a los que nos ofenden;",
+         "no nos dejes caer en la tentación,", "y líbranos del mal. Amén."]
+AVE = ["Dios te salve, María, llena eres de gracia;", "el Señor es contigo.", "Bendita tú eres entre todas las mujeres,",
+       "y bendito es el fruto de tu vientre, Jesús.", "Santa María, Madre de Dios,", "ruega por nosotros, pecadores,",
+       "ahora y en la hora de nuestra muerte. Amén."]
 
-STYLE = '''<style>
+STYLE = """<style>
 .nv-intro{max-width:760px;margin:0 auto;text-align:center;}
-.nv-live{display:inline-block;margin:18px auto 0;padding:10px 20px;border-radius:999px;background:rgba(217,161,46,.16);color:#7a5608;font-weight:700;font-size:.95rem;}
+.nv-note{display:inline-block;margin:18px auto 0;padding:10px 20px;border-radius:999px;background:rgba(217,161,46,.16);color:#7a5608;font-weight:700;font-size:.95rem;}
 .nv-today-btn{display:none;margin:18px auto 0;}
-.nv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:34px;align-items:start;}
-.nv-day{background:#fff;border:1px solid rgba(201,162,77,.45);border-radius:18px;padding:24px 24px 18px;box-shadow:0 10px 26px -18px rgba(10,31,61,.35);scroll-margin-top:90px;}
+.nv-list{max-width:860px;margin:34px auto 0;display:flex;flex-direction:column;gap:18px;}
+.nv-day{background:#fff;border:1px solid rgba(201,162,77,.45);border-radius:18px;box-shadow:0 10px 26px -18px rgba(10,31,61,.35);scroll-margin-top:90px;overflow:hidden;}
 .nv-day.is-today{border:2px solid var(--wine,#7a1420);box-shadow:0 14px 34px -14px rgba(122,20,32,.45);}
-.nv-day.is-past{opacity:.72;}
-.nv-num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--wine,#7a1420);}
-.nv-date{font-size:.92rem;color:#6b5f4a;margin:4px 0 10px;}
-.nv-tema{font-size:1.3rem;line-height:1.25;margin:0 0 12px;color:var(--navy,#0a1f3d);}
-.nv-vill{font-size:.95rem;margin:0;color:#3c3630;}
-.nv-vill strong{color:var(--navy,#0a1f3d);}
-.nv-badge{display:none;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--wine,#7a1420);color:#fff;font-size:.68rem;letter-spacing:.1em;}
-.nv-day.is-today .nv-badge{display:inline-block;}
-.nv-day details{margin-top:14px;border-top:1px solid rgba(201,162,77,.35);padding-top:10px;}
-.nv-day summary{cursor:pointer;font-weight:700;color:var(--wine,#7a1420);font-size:.92rem;list-style:none;}
-.nv-day summary::-webkit-details-marker{display:none;}
-.nv-day summary:after{content:" ▾";}
-.nv-day details[open] summary:after{content:" ▴";}
-.nv-coro{background:#fbf6ea;border-left:4px solid #d9a12e;border-radius:8px;padding:12px 16px;margin:12px 0 14px;}
-.nv-coro b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7a5608;margin-bottom:4px;}
-.nv-lyr p{margin:0 0 12px;font-size:.95rem;line-height:1.55;}
-.nv-lyr .n{font-weight:700;color:var(--wine,#7a1420);margin-right:4px;}
+.nv-day.is-past{opacity:.75;}
+.nv-day > summary{list-style:none;cursor:pointer;display:flex;gap:20px;align-items:center;padding:20px 24px;}
+.nv-day > summary::-webkit-details-marker{display:none;}
+.nv-badge-n{flex:0 0 64px;height:64px;border-radius:50%;background:var(--navy,#0a1f3d);color:#f2cb69;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}
+.nv-badge-n small{font-size:.6rem;letter-spacing:.14em;font-weight:800;}
+.nv-badge-n b{font-size:1.6rem;}
+.nv-head{flex:1;min-width:0;}
+.nv-date{font-size:.9rem;color:#6b5f4a;margin:0;}
+.nv-tema{font-size:1.25rem;line-height:1.25;margin:4px 0 4px;color:var(--navy,#0a1f3d);}
+.nv-cita{font-size:.88rem;color:var(--wine,#7a1420);font-weight:700;margin:0;}
+.nv-hoy{display:none;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--wine,#7a1420);color:#fff;font-size:.66rem;letter-spacing:.1em;vertical-align:middle;}
+.nv-day.is-today .nv-hoy{display:inline-block;}
+.nv-chev{flex:0 0 auto;font-size:.85rem;font-weight:700;color:var(--wine,#7a1420);}
+.nv-chev:after{content:"Rezar ▾";}
+.nv-day[open] .nv-chev:after{content:"Cerrar ▴";}
+.nv-body{border-top:1px solid rgba(201,162,77,.35);padding:8px 24px 24px;}
+.nv-pasos{list-style:none;counter-reset:paso;margin:0;padding:0;}
+.nv-pasos > li{counter-increment:paso;position:relative;padding:16px 0 16px 52px;border-bottom:1px dashed rgba(201,162,77,.4);}
+.nv-pasos > li:last-child{border-bottom:0;}
+.nv-pasos > li:before{content:counter(paso);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:#fbf6ea;border:2px solid #d9a12e;color:var(--navy,#0a1f3d);font-weight:800;display:flex;align-items:center;justify-content:center;}
+.nv-pasos h4{margin:0 0 6px;font-size:1.05rem;color:var(--navy,#0a1f3d);}
+.nv-pasos p{margin:0 0 6px;font-size:.97rem;line-height:1.6;color:#3c3630;}
+.nv-oracion{background:#fbf6ea;border-left:4px solid #d9a12e;border-radius:8px;padding:12px 16px;margin-top:8px;}
+.nv-video{position:relative;width:100%;aspect-ratio:16/9;margin-top:10px;border-radius:12px;overflow:hidden;background:#0a1f3d;}
+.nv-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.nv-pasos a{color:var(--wine,#7a1420);font-weight:700;}
+.nv-evangelio{background:#fbf6ea;border-left:4px solid #d9a12e;border-radius:8px;padding:14px 18px;margin:10px 0 8px;}
+.nv-evangelio .t{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#7a5608;margin:0 0 8px;}
+.nv-evangelio p{margin:0 0 4px;line-height:1.65;}
+.nv-evangelio sup{font-size:.68em;font-weight:800;color:var(--wine,#7a1420);margin-right:3px;}
+.nv-version{max-width:860px;margin:26px auto 0;font-size:.82rem;color:#8a7d64;text-align:center;}
+.nv-credit{font-size:.8rem;color:#8a7d64;margin-top:6px;}
 .nv-share{text-align:center;margin-top:40px;}
-</style>'''
+@media (max-width:560px){.nv-day > summary{padding:16px;gap:14px}.nv-badge-n{flex-basis:52px;height:52px}.nv-badge-n b{font-size:1.3rem}.nv-body{padding:4px 16px 18px}.nv-pasos > li{padding-left:0}.nv-pasos > li:before{position:static;margin-bottom:8px}.nv-oracion{padding:10px 12px}.nv-chev{display:none}}
+</style>"""
 
 def lineas(xs): return "<br>".join(xs)
 
-def card(d):
-    estrofas = "".join(f'<p><span class="n">{i}.</span>{lineas(e)}</p>' for i, e in enumerate(d["estrofas"], 1))
-    return f'''
-      <article class="nv-day" id="dia-{d["n"]}" data-fecha="{d["iso"]}">
-        <div class="nv-num">Día {d["n"]}<span class="nv-badge">Hoy</span></div>
-        <p class="nv-date">{d["fecha"]}</p>
-        <h3 class="nv-tema">«{d["tema"]}»</h3>
-        <p class="nv-vill">Villancico: <strong>{d["villancico"]}</strong></p>
-        <details>
-          <summary>Letra y coro</summary>
-          <div class="nv-coro"><b>Coro</b>{lineas(d["coro"])}</div>
-          <div class="nv-lyr">{estrofas}</div>
-        </details>
-      </article>'''
+def dia(d):
+    ev = f"https://bible.usccb.org/es/bible/lecturas/{d['usccb']}.cfm"
+    vid = f"https://www.youtube-nocookie.com/embed/{VIDEO}?start={d['ini']}&end={d['fin']}&rel=0"
+    return f"""
+      <details class="nv-day" id="dia-{d['n']}" data-fecha="{d['iso']}">
+        <summary>
+          <span class="nv-badge-n"><small>DÍA</small><b>{d['n']}</b></span>
+          <span class="nv-head">
+            <p class="nv-date">{d['fecha']}<span class="nv-hoy">HOY</span></p>
+            <h3 class="nv-tema">«{d['tema']}»</h3>
+            <p class="nv-cita">Evangelio: {d['cita']}</p>
+          </span>
+          <span class="nv-chev"></span>
+        </summary>
+        <div class="nv-body">
+          <ol class="nv-pasos">
+            <li><h4>Nos reunimos y encendemos una vela</h4><p>En familia o con tu grupo de oración, preparamos el corazón para recibir a Jesús.</p></li>
+            <li><h4>Nos persignamos</h4><div class="nv-oracion">{SENAL}</div></li>
+            <li><h4>Leemos el Evangelio del día</h4><p><strong>{d['cita']}</strong> · {d['lit']} · Tema de hoy: <strong>«{d['tema']}»</strong></p>
+              <div class="nv-evangelio"><p class="t">Evangelio según San {"Mateo" if d['cita'].startswith("Mateo") else "Lucas"}</p><p>{" ".join(f"<sup>{n}</sup>{t}" for n, t in EVANGELIOS[d['n']])}</p></div>
+              <p><a href="{ev}" target="_blank" rel="noopener">Ver la lectura del día en el Leccionario (USCCB) →</a></p></li>
+            <li><h4>Ponemos nuestras intenciones</h4><p>Oramos unos por otros, guiados por el Espíritu Santo.</p></li>
+            <li><h4>Rezamos el Padre Nuestro</h4><div class="nv-oracion">{lineas(PADRE)}</div></li>
+            <li><h4>Rezamos el Ave María</h4><div class="nv-oracion">{lineas(AVE)}</div></li>
+            <li><h4>Cerramos cantando: «{d['vill']}»</h4>
+              <div class="nv-video"><iframe src="{vid}" title="Villancico «{d['vill']}»" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+              <p class="nv-credit">Villancico: «{d['vill']}» · Cantos del Cielo (YouTube).</p></li>
+          </ol>
+        </div>
+      </details>"""
 
-live = TRANSMISION or "Toda la Novena será en línea. La hora y el enlace de la transmisión se anunciarán en nuestras redes."
-desc = "Novena de Navidad 2026 de la Renovación Carismática Católica de la Diócesis de Paterson: del miércoles 16 al jueves 24 de diciembre, en línea. Los 9 días con su tema, su villancico y la letra para cantar en familia."
+desc = ("Novena de Navidad 2026 de la Renovación Carismática Católica de la Diócesis de Paterson: del miércoles 16 al jueves 24 "
+        "de diciembre, en línea. Guía para rezarla en familia cada día: Evangelio, oraciones y villancico.")
 share = "https://wa.me/?text=" + "Novena%20de%20Navidad%202026%20%E2%80%94%20RCC%20Paterson%20NJ%3A%20" + URL
 
 html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{OUT}/index.html",
-            og_description="Del 16 al 24 de diciembre, en línea: los 9 días de la Novena con su tema y su villancico.",
-            extra=STYLE) + f'''
+            og_description="Del 16 al 24 de diciembre, en línea: la guía para rezar cada día de la Novena en familia.",
+            extra=STYLE) + f"""
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / Novena de Navidad 2026</div>
@@ -686,12 +139,13 @@ html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{
     <div class="nv-intro">
       <span class="eyebrow">Preparemos el corazón</span>
       <h2>Nueve días para esperar a Jesús</h2>
-      <p>Te invitamos a vivir la Novena de Navidad con toda la familia de la Renovación Carismática Católica de la Diócesis de Paterson. Cada día tiene su tema y su villancico: abre la letra y canta con nosotros desde tu casa.</p>
-      <p class="nv-live">📺 {live}</p><br>
+      <p>Te invitamos a vivir la Novena de Navidad con toda la familia de la Renovación Carismática Católica de la Diócesis de Paterson. Cada día tiene su tema, su Evangelio y su villancico: abre el día, sigue los pasos en orden y recen juntos.</p>
+      <p class="nv-note">🕯️ La Novena se reza en línea siguiendo esta guía, en familia o con tu grupo de oración.</p><br>
       <a class="btn btn-primary nv-today-btn" id="nv-today" href="#">Ir al día de hoy →</a>
     </div>
-    <div class="nv-grid">{"".join(card(d) for d in DIAS)}
+    <div class="nv-list">{"".join(dia(d) for d in DIAS)}
     </div>
+    <p class="nv-version">Texto del Evangelio: <em>La Sagrada Biblia</em>, traducción de Félix Torres Amat (1836), de dominio público, según la transcripción de Wikisource; se conserva la ortografía original. Oraciones: Compendio del Catecismo de la Iglesia Católica.</p>
     <div class="nv-share">
       <p>Comparte esta guía con tu grupo de oración y tu familia.</p>
       <a class="btn btn-outline" href="{share}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
@@ -705,13 +159,13 @@ html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{
   var t=null;
   document.querySelectorAll(".nv-day").forEach(function(c){{
     var f=c.getAttribute("data-fecha");
-    if(f===hoy){{c.classList.add("is-today");t=c;var det=c.querySelector("details");if(det)det.open=true;}}
+    if(f===hoy){{c.classList.add("is-today");c.open=true;t=c;}}
     else if(f<hoy){{c.classList.add("is-past");}}
   }});
   if(t){{var b=document.getElementById("nv-today");b.style.display="inline-block";b.href="#"+t.id;}}
 }})();
 </script>
-''' + footer(root=R) + TAIL
+""" + footer(root=R) + TAIL
 
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -719,5 +173,3 @@ with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") 
 from build_revista import upsert_sitemap
 upsert_sitemap([(URL, "2026-12-15", "weekly", "0.7")])
 print(OUT + "/index.html:", len(html.encode("utf-8")), "bytes")
-if PENDIENTES:
-    print("POR CONFIRMAR antes del push:"); [print("  -", x) for x in PENDIENTES]
