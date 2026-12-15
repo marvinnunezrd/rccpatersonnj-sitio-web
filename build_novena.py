@@ -42,6 +42,21 @@ AVE = ["Dios te salve, María, llena eres de gracia;", "el Señor es contigo.", 
        "y bendito es el fruto de tu vientre, Jesús.", "Santa María, Madre de Dios,", "ruega por nosotros, pecadores,",
        "ahora y en la hora de nuestra muerte. Amén."]
 
+
+# Oraciones sugeridas (propuesta de 4. Webmaster, 15 dic 2026, basada en el Evangelio de cada día).
+# POR APROBAR por Marvin (contenido doctrinal). No son citas de ningún autor.
+ORACIONES = {
+ "1": "Señor Jesús, Tú eres el que esperamos. Abre nuestros ojos para reconocer tus obras en medio de nosotros: los enfermos que sanas y los pobres que reciben tu Buena Noticia. Que nada nos aparte de ti. Ven, Señor Jesús. Amén.",
+ "2": "Padre de bondad, Tú escribes nuestra historia con amor fiel, de generación en generación. Te entregamos nuestra familia, con sus luces y sus sombras: haz de ella un camino hacia tu Hijo. Ven, Señor Jesús. Amén.",
+ "3": "San José, hombre justo, enséñanos a escuchar a Dios en el silencio y a obedecerle con confianza. Señor, danos un corazón que reciba a Jesús y a María en nuestra casa. Ven, Señor Jesús. Amén.",
+ "4": "Dios fiel, Tú escuchas nuestra oración aunque la respuesta tarde. Como a Zacarías e Isabel, renuévanos la esperanza y aleja de nosotros la duda, para que confiemos en tu tiempo y en tu palabra. Ven, Señor Jesús. Amén.",
+ "5": "María, Madre nuestra, tu «sí» abrió la puerta al Salvador. Ayúdanos a decir también: «Hágase en mí según tu palabra». Que el Espíritu Santo nos haga dóciles a la voluntad del Padre. Ven, Señor Jesús. Amén.",
+ "6": "Espíritu Santo, que llenaste de alegría a Isabel, llénanos de tu presencia. Que, como María, salgamos con prisa y con amor al encuentro de los demás, llevando a Jesús. Ven, Señor Jesús. Amén.",
+ "7": "Señor, con María proclamamos tu grandeza, porque has hecho obras grandes en nosotros. Danos un corazón humilde y agradecido que te alabe siempre. Ven, Señor Jesús. Amén.",
+ "8": "Dios de misericordia, tu mano estaba con Juan desde su nacimiento. Abre nuestros labios para bendecirte, como a Zacarías, y haz que tu misericordia llegue a cada hogar. Ven, Señor Jesús. Amén.",
+ "9": "Bendito seas, Señor, porque has visitado a tu pueblo. Que el Sol que nace de lo alto ilumine esta Nochebuena y guíe nuestros pasos por el camino de la paz. Ven, Señor Jesús. Amén.",
+}
+
 STYLE = """<style>
 .nv-intro{max-width:760px;margin:0 auto;text-align:center;}
 .nv-note{display:inline-block;margin:18px auto 0;padding:10px 20px;border-radius:999px;background:rgba(217,161,46,.16);color:#7a5608;font-weight:700;font-size:.95rem;}
@@ -80,6 +95,9 @@ STYLE = """<style>
 .nv-evangelio p{margin:0 0 4px;line-height:1.65;}
 .nv-evangelio sup{font-size:.68em;font-weight:800;color:var(--wine,#7a1420);margin-right:3px;}
 .nv-version{max-width:860px;margin:26px auto 0;font-size:.82rem;color:#8a7d64;text-align:center;}
+.nv-solo{margin:12px 0 0;font-size:.88rem;}
+.nv-solo a{color:var(--wine,#7a1420);font-weight:700;}
+.nv-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:860px;margin:26px auto 0;}
 .nv-credit{font-size:.8rem;color:#8a7d64;margin-top:6px;}
 .nv-share{text-align:center;margin-top:40px;}
 @media (max-width:560px){.nv-day > summary{padding:16px;gap:14px}.nv-badge-n{flex-basis:52px;height:52px}.nv-badge-n b{font-size:1.3rem}.nv-body{padding:4px 16px 18px}.nv-pasos > li{padding-left:0}.nv-pasos > li:before{position:static;margin-bottom:8px}.nv-oracion{padding:10px 12px}.nv-chev{display:none}}
@@ -87,11 +105,11 @@ STYLE = """<style>
 
 def lineas(xs): return "<br>".join(xs)
 
-def dia(d):
+def dia(d, abierto=False, enlace=True):
     ev = f"https://bible.usccb.org/es/bible/lecturas/{d['usccb']}.cfm"
     vid = f"https://www.youtube-nocookie.com/embed/{VIDEO}?start={d['ini']}&end={d['fin']}&rel=0"
     return f"""
-      <details class="nv-day" id="dia-{d['n']}" data-fecha="{d['iso']}">
+      <details class="nv-day" id="dia-{d['n']}" data-fecha="{d['iso']}"{" open" if abierto else ""}>
         <summary>
           <span class="nv-badge-n"><small>DÍA</small><b>{d['n']}</b></span>
           <span class="nv-head">
@@ -102,15 +120,18 @@ def dia(d):
           <span class="nv-chev"></span>
         </summary>
         <div class="nv-body">
+          {f'<p class="nv-solo"><a href="/{OUT}/dia-{d["n"]}/">Abrir solo este día (enlace para compartir) →</a></p>' if enlace else ""}
           <ol class="nv-pasos">
             <li><h4>Nos reunimos y encendemos una vela</h4><p>En familia o con tu grupo de oración, preparamos el corazón para recibir a Jesús.</p></li>
             <li><h4>Nos persignamos</h4><div class="nv-oracion">{SENAL}</div></li>
+            <li><h4>Rezamos el Padre Nuestro</h4><div class="nv-oracion">{lineas(PADRE)}</div></li>
+            <li><h4>Rezamos el Ave María</h4><div class="nv-oracion">{lineas(AVE)}</div></li>
             <li><h4>Leemos el Evangelio del día</h4><p><strong>{d['cita']}</strong> · {d['lit']} · Tema de hoy: <strong>«{d['tema']}»</strong></p>
               <div class="nv-evangelio"><p class="t">Evangelio según San {"Mateo" if d['cita'].startswith("Mateo") else "Lucas"}</p><p>{" ".join(f"<sup>{n}</sup>{t}" for n, t in EVANGELIOS[d['n']])}</p></div>
               <p><a href="{ev}" target="_blank" rel="noopener">Ver la lectura del día en el Leccionario (USCCB) →</a></p></li>
+            <li><h4>Tiempo para reflexionar el Evangelio</h4><p>Guardamos unos minutos de silencio. ¿Qué nos dice hoy el Señor sobre «{d['tema']}»? Quien lo desee puede compartir lo que el Evangelio le dejó en el corazón.</p></li>
             <li><h4>Ponemos nuestras intenciones</h4><p>Oramos unos por otros, guiados por el Espíritu Santo.</p></li>
-            <li><h4>Rezamos el Padre Nuestro</h4><div class="nv-oracion">{lineas(PADRE)}</div></li>
-            <li><h4>Rezamos el Ave María</h4><div class="nv-oracion">{lineas(AVE)}</div></li>
+            <li><h4>Oración sugerida</h4><div class="nv-oracion">{ORACIONES[d['n']]}</div></li>
             <li><h4>Cerramos cantando: «{d['vill']}»</h4>
               <div class="nv-video"><iframe src="{vid}" title="Villancico «{d['vill']}»" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
               <p class="nv-credit">Villancico: «{d['vill']}» · Cantos del Cielo (YouTube).</p></li>
@@ -119,18 +140,18 @@ def dia(d):
       </details>"""
 
 desc = ("Novena de Navidad 2026 de la Renovación Carismática Católica de la Diócesis de Paterson: del miércoles 16 al jueves 24 "
-        "de diciembre, en línea. Guía para rezarla en familia cada día: Evangelio, oraciones y villancico.")
+        "de diciembre. Guía para rezarla en familia cada día: Evangelio, oraciones y villancico.")
 share = "https://wa.me/?text=" + "Novena%20de%20Navidad%202026%20%E2%80%94%20RCC%20Paterson%20NJ%3A%20" + URL
 
 html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{OUT}/index.html",
-            og_description="Del 16 al 24 de diciembre, en línea: la guía para rezar cada día de la Novena en familia.",
+            og_description="Del 16 al 24 de diciembre: la guía para rezar cada día de la Novena en familia.",
             extra=STYLE) + f"""
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / Novena de Navidad 2026</div>
     <span class="hero-edition">Renovación Carismática Católica — Diócesis de Paterson</span>
     <h1>Novena de Navidad 2026</h1>
-    <p class="subtitle">Del miércoles 16 al jueves 24 de diciembre · En línea</p>
+    <p class="subtitle">Del miércoles 16 al jueves 24 de diciembre · Guía para rezarla en familia</p>
   </div>
 </header>
 
@@ -140,7 +161,6 @@ html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{
       <span class="eyebrow">Preparemos el corazón</span>
       <h2>Nueve días para esperar a Jesús</h2>
       <p>Te invitamos a vivir la Novena de Navidad con toda la familia de la Renovación Carismática Católica de la Diócesis de Paterson. Cada día tiene su tema, su Evangelio y su villancico: abre el día, sigue los pasos en orden y recen juntos.</p>
-      <p class="nv-note">🕯️ La Novena se reza en línea siguiendo esta guía, en familia o con tu grupo de oración.</p><br>
       <a class="btn btn-primary nv-today-btn" id="nv-today" href="#">Ir al día de hoy →</a>
     </div>
     <div class="nv-list">{"".join(dia(d) for d in DIAS)}
@@ -163,6 +183,8 @@ html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{
     else if(f<hoy){{c.classList.add("is-past");}}
   }});
   if(t){{var b=document.getElementById("nv-today");b.style.display="inline-block";b.href="#"+t.id;}}
+  function ancla(){{var h=location.hash.match(/^#dia-([1-9])$/);if(!h)return;var e=document.getElementById("dia-"+h[1]);if(e){{e.open=true;e.scrollIntoView();}}}}
+  ancla(); window.addEventListener("hashchange", ancla);
 }})();
 </script>
 """ + footer(root=R) + TAIL
@@ -170,6 +192,43 @@ html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
     f.write(html)
+# ---------- Una página por día: /novena-navidad-2026/dia-N/ (para QR y enlaces de redes) ----------
+for k, d in enumerate(DIAS):
+    prev = DIAS[k-1] if k > 0 else None
+    nxt = DIAS[k+1] if k < len(DIAS)-1 else None
+    nav = ('<div class="nv-nav">'
+           + (f'<a class="btn btn-outline" href="/{OUT}/dia-{prev["n"]}/">← Día {prev["n"]}</a>' if prev else '<span></span>')
+           + f'<a class="btn btn-outline" href="/{OUT}/">Ver los 9 días</a>'
+           + (f'<a class="btn btn-outline" href="/{OUT}/dia-{nxt["n"]}/">Día {nxt["n"]} →</a>' if nxt else '<span></span>')
+           + '</div>')
+    titulo = f"Novena de Navidad 2026 · Día {d['n']}: «{d['tema']}» — RCC Paterson NJ"
+    ddesc = (f"Día {d['n']} de la Novena de Navidad 2026 ({d['fecha']}): «{d['tema']}». Evangelio {d['cita']}, "
+             f"oraciones y villancico «{d['vill']}». Renovación Carismática Católica de la Diócesis de Paterson.")
+    page = head(titulo, ddesc, root="../../", path=f"{OUT}/dia-{d['n']}/index.html",
+                og_description=f"{d['fecha']} · «{d['tema']}» · Evangelio {d['cita']}. Recemos juntos la Novena en familia.",
+                extra=STYLE) + f"""
+<header class="hero-sub">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Inicio</a> / <a href="/{OUT}/">Novena de Navidad 2026</a> / Día {d['n']}</div>
+    <span class="hero-edition">Novena de Navidad 2026</span>
+    <h1>Día {d['n']}: «{d['tema']}»</h1>
+    <p class="subtitle">{d['fecha']} · Evangelio: {d['cita']}</p>
+  </div>
+</header>
+<section>
+  <div class="container">
+    <div class="nv-list">{dia(d, abierto=True, enlace=False)}
+    </div>
+    {nav}
+    <p class="nv-version">Texto del Evangelio: <em>La Sagrada Biblia</em>, traducción de Félix Torres Amat (1836), de dominio público, según la transcripción de Wikisource; se conserva la ortografía original. Oraciones: Compendio del Catecismo de la Iglesia Católica.</p>
+    <div class="nv-share"><a class="btn btn-outline" href="https://wa.me/?text=Novena%20de%20Navidad%202026%20%C2%B7%20D%C3%ADa%20{d['n']}%3A%20{URL}dia-{d['n']}/" target="_blank" rel="noopener">Compartir este día por WhatsApp</a></div>
+  </div>
+</section>
+""" + footer(root="../../") + TAIL
+    os.makedirs(f"{OUT}/dia-{d['n']}", exist_ok=True)
+    with open(f"{OUT}/dia-{d['n']}/index.html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+
 from build_revista import upsert_sitemap
-upsert_sitemap([(URL, "2026-12-15", "weekly", "0.7")])
+upsert_sitemap([(URL, "2026-12-15", "weekly", "0.7")] + [(f"{URL}dia-{d['n']}/", "2026-12-15", "weekly", "0.6") for d in DIAS])
 print(OUT + "/index.html:", len(html.encode("utf-8")), "bytes")
