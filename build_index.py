@@ -8,6 +8,13 @@ assert len(GRUPOS_ORACION) == 16, f"El contador de grupos (16) no coincide con d
 
 PHONE_ICON = SOCIAL_ICONS['phone']
 
+# Ágape Navideño 2026: la tarjeta insignia y la línea de llms.txt solo aparecen cuando
+# build_agape.py ya generó el recuento (es decir, cuando están las 56 fotos aprobadas).
+import os as _os
+AGAPE_LISTO = _os.path.exists("eventos/agape-navideno-2026.html")
+AGAPE_CARD = ('      <div class="event-card">\n        <div class="ev-top"><img src="assets/img/eventos/agape-2026-insignia.webp" alt="Ágape Navideño Diocesano 2026 – RCC Paterson NJ" width="600" height="400" style="width:200px;margin:-14px auto -6px;"></div>\n        <div class="ev-body">\n          <span class="event-tag event-tag--done">Realizado · 5 dic 2026</span>\n          <h3>Ágape Navideño 2026</h3>\n          <p>Un año de servicio, en acción de gracias: resumen del encuentro y galería de fotos.</p>\n          <a class="card-link" href="/eventos/agape-navideno-2026">Ver evento completo →</a>\n        </div>\n') if AGAPE_LISTO else ""
+AGAPE_LLMS = '- [Ágape Navideño Diocesano 2026 (5 dic 2026)](https://rccpatersonnj.com/eventos/agape-navideno-2026)\n' if AGAPE_LISTO else ""
+
 IMG = {
   "escudo_rcc": "assets/img/escudo-rcc-oficial.webp",
   "escudo_efl": "assets/img/escudo-efl.webp",
@@ -429,15 +436,7 @@ HTML = head(
           <a class="card-link" href="/eventos/congreso-sanacion-liberacion-2026">Ver evento completo →</a>
         </div>
       </div>
-      <div class="event-card">
-        <div class="ev-top"><img src="assets/img/eventos/agape-2026-insignia.webp" alt="Ágape Navideño Diocesano 2026 – RCC Paterson NJ" width="600" height="400" style="width:200px;margin:-14px auto -6px;"></div>
-        <div class="ev-body">
-          <span class="event-tag event-tag--done">Realizado · 5 dic 2026</span>
-          <h3>Ágape Navideño 2026</h3>
-          <p>Un año de servicio, en acción de gracias: resumen del encuentro y galería de fotos.</p>
-          <a class="card-link" href="/eventos/agape-navideno-2026">Ver evento completo →</a>
-        </div>
-      </div>
+{AGAPE_CARD}      </div>
     </div>
   </div>
 </section>
@@ -560,8 +559,7 @@ Sitio oficial: https://rccpatersonnj.com · Correo: renovacion@rccpaterson.org �
 {_prox}
 
 ## Eventos realizados
-- [Ágape Navideño Diocesano 2026 (5 dic 2026)](https://rccpatersonnj.com/eventos/agape-navideno-2026)
-- [Congreso de Sanación y Liberación «Alma Sana, Corazón Libre» (24 y 25 oct 2026)](https://rccpatersonnj.com/eventos/congreso-sanacion-liberacion-2026)
+{AGAPE_LLMS}- [Congreso de Sanación y Liberación «Alma Sana, Corazón Libre» (24 y 25 oct 2026)](https://rccpatersonnj.com/eventos/congreso-sanacion-liberacion-2026)
 - [ECCADS 2026](https://rccpatersonnj.com/eccads/)
 - [Gran Vigilia de Pentecostés 2026](https://rccpatersonnj.com/pentecostes-2026/)
 - [Gran Asamblea Diocesana, noviembre 2026](https://rccpatersonnj.com/eventos/gran-asamblea-noviembre-2026)

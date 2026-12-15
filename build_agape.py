@@ -144,6 +144,14 @@ html = head("Ágape Navideño 2026 | RCC Paterson NJ", desc, root=R, path=f"even
 <script src="{R}assets/js/lightbox.js"></script>
 ''' + TAIL
 
+# Regla de Marvin: el recuento se publica completo (con foto principal y las 56 fotos).
+# Si faltan fotos, no se genera la página; así la portada tampoco muestra la tarjeta.
+if len(FOTOS) != TOTAL_ESPERADO or not PORTADA:
+    import os as _os
+    if _os.path.exists(f"eventos/{SLUG}.html"):
+        _os.remove(f"eventos/{SLUG}.html")
+    print(f"NO SE GENERÓ eventos/{SLUG}.html: fotos {len(FOTOS)} de {TOTAL_ESPERADO} · portada: {bool(PORTADA)}")
+    sys.exit(1)
 with open(f"eventos/{SLUG}.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(html)
 from build_revista import upsert_sitemap
