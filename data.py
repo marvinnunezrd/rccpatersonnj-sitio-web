@@ -74,7 +74,7 @@ AGENDA = [
   # 2026-12-15 (4. Webmaster): se quitaron la Gran Asamblea del 15 nov y el Ágape (ya realizados) y la
   # "Gran Asamblea – Diciembre 2026" (20 dic): según la revista n.º 9 (aviso oficial del Comité), en
   # diciembre NO hay Gran Asamblea. Fuente de los eventos nuevos: revista n.º 9 (14 dic 2026).
-  ("28","DIC","2026","Gran Noche de Gloria 2026","7:00 pm, iniciando con la Santa Misa","Parroquia San Antonio de Padua, 101-103 Myrtle Ave, Passaic, NJ 07055","Padre Pedro Repollet · Música: Hno. Marvin Núñez · Danza: Adoradoras en Espíritu y Verdad · Info: Ángela Mieses, (973) 687-1119"),
+  # La Gran Noche de Gloria NO va aquí: es de un grupo de oración, no de la RCC diocesana (regla de Marvin, nov 2026).
   ("17","ENE","2027","Gran Asamblea Diocesana – Enero 2027","Horario por confirmar","Lugar por confirmar","En diciembre no hay Gran Asamblea. El lugar y el horario se anunciarán en la revista «El Carismático de Paterson»."),
 ]
 
