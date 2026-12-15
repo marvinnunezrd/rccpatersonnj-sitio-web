@@ -61,11 +61,11 @@ EFL_JSONLD = f'''<script type="application/ld+json">
 
 html = head(
   "Escuela de Formación de Líderes — RCC Paterson NJ",
-  "Escuela de Formación de Líderes de la RCC de la Diócesis de Paterson. Módulo 5 «Carismas del Espíritu Santo»: 20 y 21 de noviembre de 2026. Inscripciones abiertas.",
+  "Escuela de Formación de Líderes de la RCC de la Diócesis de Paterson. Talleres de Formación Nacional, clases semanales Alpha y ETA, y la Clase BETA «Introducción a la Biblia» desde enero de 2027.",
   root=R,
   path="ministerios/escuela-formacion-lideres.html",
   og_image="assets/img/ministerios/escuela-formacion-lideres-og.jpg",
-  extra=EFL_STYLE + EFL_JSONLD
+  extra=EFL_STYLE
 ) + f'''
 <header class="hero-sub">
   <div class="container">
@@ -76,38 +76,12 @@ html = head(
   </div>
 </header>
 
-<section id="proximo-taller" style="padding-top:56px;">
-  <div class="container">
-    <div class="section-title">
-      <span class="eyebrow">Próximo taller</span>
-      <h2>Talleres de Formación Nacional</h2>
-      <p>Módulo 5 — en comunión con el Comité Nacional de Servicio Hispano (CNSH).</p>
-    </div>
-    <div class="flyer-block">
-      <a class="gallery-item" href="{R}assets/img/modulo-5-carismas-del-espiritu-santo.webp" style="aspect-ratio:auto;border:none;overflow:visible;">
-        <img src="{R}assets/img/modulo-5-carismas-del-espiritu-santo-thumb.webp" alt="Flyer del Módulo 5 del Programa Nacional de Formación: Carismas del Espíritu Santo, con Cruz Teresa Rosero, 20 y 21 de noviembre de 2026, Salón Parroquial de la Escuela Sta. Teresita, Paterson NJ." width="420" height="630" style="height:auto;object-fit:contain;">
-      </a>
-      <div class="flyer-details">
-        <span class="badge-live"><span class="badge-dot"></span>Inscripciones abiertas</span>
-        <h3>Módulo 5: Carismas del Espíritu Santo</h3>
-        <p class="detail-line"><strong>Formadora</strong> Cruz Teresa Rosero, miembro del Equipo Nacional de Formación</p>
-        <p class="detail-line"><strong>Viernes 20 nov</strong> Registración 6:30 pm · Salida 9:10 pm</p>
-        <p class="detail-line"><strong>Sábado 21 nov</strong> 8:00 am – 5:30 pm</p>
-        <p class="detail-line"><strong>Lugar</strong> Salón de la Parroquia Santa Teresita — 765 14th Ave, Paterson, NJ 07504</p>
-        <p class="detail-line"><strong>Donativo</strong> $30, con desayuno y almuerzo incluidos</p>
-        <p class="detail-line"><strong>Info</strong> <a href="https://wa.me/18622647885" target="_blank" rel="noopener" style="color:var(--wine);">862-264-7885 (WhatsApp de la Escuela) →</a></p>
-        <p style="margin-top:18px;"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc4Bcl6dMDr8Fw4jNe8nhwONLmG1qfJqn7XYCEmh6HuPJWSrQ/viewform" target="_blank" rel="noopener">Inscribirme al Módulo 5 →</a></p>
-        <p class="detail-line" style="font-style:italic;margin-top:14px;">"Hay diversidad de carismas, pero el Espíritu es el mismo." — 1 Corintios 12,4</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="bg-navy">
   <div class="container">
     <div class="section-title">
       <span class="eyebrow">Clases semanales</span>
-      <h2>Cursos Activos Ahora Mismo</h2>
+      <h2>Clases Alpha y ETA</h2>
       <p>Además del taller nacional, la Escuela ofrece dos clases continuas cada semana — Alpha y ETA — cada una con su propio formador y su propio calendario de cursos.</p>
     </div>
     <div class="faculty-grid">
@@ -120,8 +94,7 @@ html = head(
         <p class="faculty-role">Formador</p>
         <p class="faculty-bio"><strong>José Cordero</strong> llega a la Escuela con una trayectoria de más de dos décadas dedicada a la formación en la fe. Tiene una Maestría en Estudios Religiosos y Pastoral por la <strong>Universidad de Fordham</strong> — universidad católica jesuita de <strong>Nueva York</strong> — y cuenta además con estudios en Educación y en Música. Formado también en el <strong>Instituto de Estudios Religiosos y Pastorales del Centro Católico Carismático de Nueva York</strong>, ha servido como catequista, predicador y músico en distintas parroquias del área metropolitana, y hoy acompaña procesos de formación de fe en la <strong>Diócesis de Rockville Centre</strong>. Es además educador de profesión, vinculado al sistema de escuelas públicas de <strong>Nueva York</strong>.</p>
         <ul class="details-list">
-          <li><span class="label">Curso activo</span><span class="value">Introducción a la Liturgia — 14 sept. al 12 oct.</span></li>
-          <li><span class="label">Próximo curso</span><span class="value">Predicación — 19 oct. al 16 nov.</span></li>
+          <li><span class="label">Próximo curso</span><span class="value">Por confirmar (calendario 2027)</span></li>
           <li><span class="label">Costo</span><span class="value">$75 por curso (5 clases)</span></li>
         </ul>
       </div>
@@ -133,8 +106,7 @@ html = head(
         <h3>Néctor García</h3>
         <p class="faculty-role">Formador</p>
         <ul class="details-list">
-          <li><span class="label">Curso activo</span><span class="value">La Moral y el Cristiano — 18 sept. al 16 oct.</span></li>
-          <li><span class="label">Próximo curso</span><span class="value">Los Sacramentos y Liturgia — 23 oct. al 20 nov.</span></li>
+          <li><span class="label">Próximo curso</span><span class="value">Por confirmar (calendario 2027)</span></li>
           <li><span class="label">Costo</span><span class="value">$75 por curso (5 clases)</span></li>
         </ul>
       </div>

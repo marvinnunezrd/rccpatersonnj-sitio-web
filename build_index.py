@@ -376,8 +376,8 @@ HTML = head(
       <div>
         <span class="eyebrow">Formación</span>
         <h2>Escuela de Formación de Líderes</h2>
-        <span class="badge-live"><span class="badge-dot"></span>Inscripciones abiertas · Módulo 5</span>
-        <p>Un espacio formativo que equipa y madura servidores capaces de liderar con sabiduría y fidelidad a la Iglesia. Próximo taller: <strong>Módulo 5 «Carismas del Espíritu Santo»</strong>, con Cruz Teresa Rosero, 20 y 21 de noviembre de 2026.</p>
+        <span class="badge-live"><span class="badge-dot"></span>Próxima clase · BETA, enero 2027</span>
+        <p>Un espacio formativo que equipa y madura servidores capaces de liderar con sabiduría y fidelidad a la Iglesia. Próxima clase: <strong>Clase BETA «Introducción a la Biblia»</strong>, cinco lunes de 7:30 a 9:30 p.m. desde enero de 2027, en Santa Teresita.</p>
         <a class="btn btn-outline" href="/ministerios/escuela-formacion-lideres">Conocer la Escuela →</a>
       </div>
     </div>
@@ -536,13 +536,15 @@ Sitio oficial: https://rccpatersonnj.com · Correo: renovacion@rccpaterson.org �
 - [Colaboradores](https://rccpatersonnj.com/ministerios/colaboradores)
 
 ## Próximos eventos
-- 20–21 NOV 2026: Escuela de Formación de Líderes — Módulo 5 «Carismas del Espíritu Santo» con Cruz Teresa Rosero — Salón de la Parroquia Santa Teresita, 765 14th Ave, Paterson, NJ 07504 — https://rccpatersonnj.com/ministerios/escuela-formacion-lideres
+- ENE 2027: Escuela de Formación de Líderes — Clase BETA «Introducción a la Biblia», cinco lunes de 7:30 a 9:30 pm (fecha de inicio por confirmar) — Santa Teresita, Paterson, NJ — https://rccpatersonnj.com/ministerios/escuela-formacion-lideres
 {_prox}
 
 ## Eventos realizados
 - [Congreso de Sanación y Liberación «Alma Sana, Corazón Libre» (24 y 25 oct 2026)](https://rccpatersonnj.com/eventos/congreso-sanacion-liberacion-2026)
 - [ECCADS 2026](https://rccpatersonnj.com/eccads/)
 - [Gran Vigilia de Pentecostés 2026](https://rccpatersonnj.com/pentecostes-2026/)
+- [Gran Asamblea Diocesana, noviembre 2026](https://rccpatersonnj.com/eventos/gran-asamblea-noviembre-2026)
+- [Escuela de Formación de Líderes: Módulo 5 «Carismas del Espíritu Santo» (20 y 21 nov 2026)](https://rccpatersonnj.com/ministerios/escuela-formacion-lideres)
 - [Gran Asamblea Diocesana, septiembre 2026](https://rccpatersonnj.com/eventos/gran-asamblea-septiembre-2026)
 - [Encuentro Regional 2026, Región 2](https://rccpatersonnj.com/eventos/encuentro-regional-2026)
 """

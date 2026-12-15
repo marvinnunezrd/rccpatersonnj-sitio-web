@@ -71,9 +71,11 @@ GRUPOS_ORACION = [
 ]
 
 AGENDA = [
-  ("15","NOV","2026","Gran Asamblea Diocesana – Noviembre 2026","2:30 pm – 6:00 pm","Salón Principal de la Escuela Santa Teresita, 765 14th Ave, Paterson, NJ 07504","Predica María Batista · Música: Nueva Unción · «En gratitud por las bendiciones del Señor»","/eventos/gran-asamblea-noviembre-2026"),
-  ("🔒","DIC","2026","Ágape Navideño Diocesano","","","Encuentro privado para el Equipo Diocesano y los servidores de los grupos de oración · Ingresa con el PIN de tu invitación","/agape/"),
-  ("20","DIC","2026","Gran Asamblea Diocesana – Diciembre 2026","2:30 pm – 6:00 pm","Salón Principal de la Escuela Santa Teresita, 765 14th Ave, Paterson, NJ 07504",""),
+  # 2026-12-15 (4. Webmaster): se quitaron la Gran Asamblea del 15 nov y el Ágape (ya realizados) y la
+  # "Gran Asamblea – Diciembre 2026" (20 dic): según la revista n.º 9 (aviso oficial del Comité), en
+  # diciembre NO hay Gran Asamblea. Fuente de los eventos nuevos: revista n.º 9 (14 dic 2026).
+  ("28","DIC","2026","Gran Noche de Gloria 2026","7:00 pm, iniciando con la Santa Misa","Parroquia San Antonio de Padua, 101-103 Myrtle Ave, Passaic, NJ 07055","Padre Pedro Repollet · Música: Hno. Marvin Núñez · Danza: Adoradoras en Espíritu y Verdad · Info: Ángela Mieses, (973) 687-1119"),
+  ("17","ENE","2027","Gran Asamblea Diocesana – Enero 2027","Horario por confirmar","Lugar por confirmar","En diciembre no hay Gran Asamblea. El lugar y el horario se anunciarán en la revista «El Carismático de Paterson»."),
 ]
 
 # URLs de los sitios web oficiales de cada parroquia (verificadas 2026-08-22 --

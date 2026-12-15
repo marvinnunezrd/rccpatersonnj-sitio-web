@@ -513,7 +513,6 @@ page(
     </div>
     {leader_grid(
       leader_card("Mercedes González", "Coordinadora", "18626687852", "Hola Mercedes, le escribo desde la página web de la RCC Paterson porque quisiera más información sobre el Ministerio de Colaboradores."),
-      leader_card("Lidia Tapia", "Coordinadora", "12018873188", "Hola Lidia, le escribo desde la página web de la RCC Paterson porque quisiera más información sobre el Ministerio de Colaboradores."),
       leader_card("María Payano (Charo)", "Coordinadora", "19739315033", "Hola María, le escribo desde la página web de la RCC Paterson porque quisiera más información sobre el Ministerio de Colaboradores."),
     )}
     <div class="pull-quote" style="margin-top:44px;">

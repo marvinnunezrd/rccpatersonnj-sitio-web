@@ -897,7 +897,7 @@ ASAM_NOV_JSONLD = f'''<script type="application/ld+json">
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {{"@type": "Question", "name": "¿Cuándo es la Gran Asamblea Diocesana de noviembre 2026?",
+    {{"@type": "Question", "name": "¿Cuándo fue la Gran Asamblea Diocesana de noviembre 2026?",
       "acceptedAnswer": {{"@type": "Answer", "text": "El domingo 15 de noviembre de 2026, de 2:30 pm a 6:00 pm."}}}},
     {{"@type": "Question", "name": "¿Dónde es la Gran Asamblea Diocesana de noviembre 2026?",
       "acceptedAnswer": {{"@type": "Answer", "text": "En el Salón Principal de la Escuela Santa Teresita, 765 14th Avenue, Paterson, NJ 07504."}}}},
@@ -930,6 +930,7 @@ html = head(
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / <a href="/#eventos">Eventos</a> / Gran Asamblea Diocesana</div>
+    <span class="event-tag event-tag--done">Realizado · 15 nov 2026</span>
     <span class="hero-edition">Renovación Carismática Católica — Diócesis de Paterson</span>
     <h1>Gran Asamblea Diocesana</h1>
     <p class="lema">En gratitud por las bendiciones del Señor</p>
@@ -957,7 +958,7 @@ html = head(
       <span class="eyebrow">Sobre la asamblea</span>
       <h2>En gratitud por las bendiciones del Señor</h2>
     </div>
-    <p style="max-width:760px;margin:0 auto 18px;">La <strong>Gran Asamblea Diocesana</strong> reúne a toda la Renovación Carismática Católica de la Diócesis de Paterson para alabar y dar gracias a Dios por todo lo que ha hecho en nuestras vidas, nuestras familias y nuestros grupos de oración. Nos encontraremos el <strong>domingo 15 de noviembre de 2026, de 2:30 pm a 6:00 pm</strong>, en el <strong>Salón Principal de la Escuela Santa Teresita</strong>, en Paterson, NJ.</p>
+    <p style="max-width:760px;margin:0 auto 18px;">La <strong>Gran Asamblea Diocesana</strong> reúne a toda la Renovación Carismática Católica de la Diócesis de Paterson para alabar y dar gracias a Dios por todo lo que ha hecho en nuestras vidas, nuestras familias y nuestros grupos de oración. Nos encontramos el <strong>domingo 15 de noviembre de 2026, de 2:30 pm a 6:00 pm</strong>, en el <strong>Salón Principal de la Escuela Santa Teresita</strong>, en Paterson, NJ.</p>
     <p style="max-width:760px;margin:0 auto;font-style:italic;">"¿Cómo pagaré al Señor todo el bien que me ha hecho?" — Salmo 116,12</p>
   </div>
 </section>
@@ -1009,7 +1010,7 @@ html = head(
       <h2>Todo lo que debe saber</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><h3>¿Cuándo es la Gran Asamblea de noviembre?</h3><p>El domingo 15 de noviembre de 2026, de 2:30 pm a 6:00 pm.</p></div>
+      <div class="faq-item"><h3>¿Cuándo fue la Gran Asamblea de noviembre?</h3><p>El domingo 15 de noviembre de 2026, de 2:30 pm a 6:00 pm.</p></div>
       <div class="faq-item"><h3>¿Dónde es?</h3><p>En el Salón Principal de la Escuela Santa Teresita, 765 14th Avenue, Paterson, NJ 07504.</p></div>
       <div class="faq-item"><h3>¿Quién predica?</h3><p>Predica María Batista. La música está a cargo de Nueva Unción.</p></div>
       <div class="faq-item"><h3>¿Cómo obtengo más información?</h3><p>Puede llamar o escribir por WhatsApp al 862-271-4805.</p></div>
