@@ -57,7 +57,7 @@ ALTS = _exporta()
 def _galeria():
     items = []
     for th in sorted(glob.glob(f"{GAL}/agape-2026-[0-9][0-9]-thumb.webp")):
-        n = th.split("agape-2026-")[1][:2]
+        n = os.path.basename(th).split("agape-2026-")[1][:2]
         w, h = Image.open(th).size
         alt = f"Ágape Navideño 2026, foto {int(n)}" + (f": {ALTS[n]}" if ALTS.get(n) else "")
         items.append(f'      <a class="gallery-item" href="{R}{GAL}/agape-2026-{n}.webp"><img src="{R}{th}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>')
