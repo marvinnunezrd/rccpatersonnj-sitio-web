@@ -103,6 +103,11 @@ STYLE = """<style>
 @media (max-width:560px){.nv-day > summary{padding:16px;gap:14px}.nv-badge-n{flex-basis:52px;height:52px}.nv-badge-n b{font-size:1.3rem}.nv-body{padding:4px 16px 18px}.nv-pasos > li{padding-left:0}.nv-pasos > li:before{position:static;margin-bottom:8px}.nv-oracion{padding:10px 12px}.nv-chev{display:none}}
 </style>"""
 
+def og_alt(t):
+    """Texto alternativo de la imagen para compartir (Open Graph y X/Twitter)."""
+    t = t.replace('"', "&quot;")
+    return f'<meta property="og:image:alt" content="{t}">\n<meta name="twitter:image:alt" content="{t}">\n'
+
 def lineas(xs): return "<br>".join(xs)
 
 def dia(d, abierto=False, enlace=True):
@@ -145,7 +150,8 @@ share = "https://wa.me/?text=" + "Novena%20de%20Navidad%202026%20%E2%80%94%20RCC
 
 html = head("Novena de Navidad 2026 — RCC Paterson NJ", desc, root=R, path=f"{OUT}/index.html",
             og_description="Del 16 al 24 de diciembre: la guía para rezar cada día de la Novena en familia.",
-            extra=STYLE) + f"""
+            og_image="assets/img/novena/og/novena-2026-og.jpg",
+            extra=og_alt("Novena de Navidad 2026 de la Renovación Carismática Católica de la Diócesis de Paterson, del 16 al 24 de diciembre") + STYLE) + f"""
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / Novena de Navidad 2026</div>
@@ -206,7 +212,8 @@ for k, d in enumerate(DIAS):
              f"oraciones y villancico «{d['vill']}». Renovación Carismática Católica de la Diócesis de Paterson.")
     page = head(titulo, ddesc, root="../../", path=f"{OUT}/dia-{d['n']}/index.html",
                 og_description=f"{d['fecha']} · «{d['tema']}» · Evangelio {d['cita']}. Recemos juntos la Novena en familia.",
-                extra=STYLE) + f"""
+                og_image=f"assets/img/novena/og/novena-2026-dia-{d['n']}-og.jpg",
+                extra=og_alt(f"Novena de Navidad 2026, día {d['n']}: «{d['tema']}». {d['fecha']}, Evangelio {d['cita']}") + STYLE) + f"""
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / <a href="/{OUT}/">Novena de Navidad 2026</a> / Día {d['n']}</div>
