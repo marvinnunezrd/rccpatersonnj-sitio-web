@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://rccpatersonnj.com/revista/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -219,6 +219,12 @@
   <url>
     <loc>https://rccpatersonnj.com/eventos/agape-navideno-2026</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rccpatersonnj.com/revista/edicion-10-2026-12-21/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

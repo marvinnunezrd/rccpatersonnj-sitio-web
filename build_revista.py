@@ -14,7 +14,8 @@ Resultado:
   revista/edicion-NN-AAAA-MM-DD/index.html  -> cada edición (solo se ajustan og:url, og:image y canonical)
   revista/descargas/<nombre original>.html  -> copia exacta para el botón "Descargar"
   revista/index.html                         -> portada: edición más reciente arriba, anteriores en cola
-  revista/og-portada.jpg                     -> imagen para compartir (todas las ediciones)
+  revista/og-portada.jpg                     -> imagen genérica para compartir
+  revista/edicion-NN-AAAA-MM-DD/og.jpg       -> Open Graph propio de la edición (1200x630), si existe
   revista/ediciones/ y revista/2026-10-19/   -> redirecciones de direcciones antiguas
   sitemap.xml                                -> entradas de la revista
 El texto y el diseño de cada edición NO se modifican.
@@ -45,6 +46,14 @@ def semana(d):
     if a.month == b.month:
         return f"{a.day} – {b.day} {MES3[b.month-1]} {b.year}"
     return f"{a.day} {MES3[a.month-1]} – {b.day} {MES3[b.month-1]} {b.year}"
+
+def rango_largo(d):
+    a = date.fromisoformat(d); b = a + timedelta(days=6)
+    if a.month == b.month:
+        return f"{a.day} al {b.day} de {MESES[b.month-1]} de {b.year}"
+    if a.year == b.year:
+        return f"{a.day} de {MESES[a.month-1]} al {b.day} de {MESES[b.month-1]} de {b.year}"
+    return f"{a.day} de {MESES[a.month-1]} de {a.year} al {b.day} de {MESES[b.month-1]} de {b.year}"
 
 def fecha_larga(d):
     y, m, dd = map(int, d.split("-"))
@@ -132,7 +141,17 @@ def construir():
     for d, n, slug in eds:
         p = os.path.join(REV, slug, "index.html"); url = f"{SITE_URL}/revista/{slug}/"
         s = read(p)
-        s = set_meta(s, "og:url", url); s = set_meta(s, "og:image", OG_IMG); s = set_canonical(s, url)
+        # Open Graph propio de cada edición (21 dic 2026): imagen revista/<slug>/og.jpg si existe,
+        # y la descripción para compartir se calcula de la fecha (evita arrastrar la semana anterior).
+        og = f"{SITE_URL}/revista/{slug}/og.jpg" if os.path.isfile(os.path.join(REV, slug, "og.jpg")) else OG_IMG
+        desc = f"La revista semanal de la Renovación Carismática Católica de la Diócesis de Paterson. Semana del {rango_largo(d)}."
+        tit = f"El Carismático de Paterson · Edición n.º {n}"
+        alt = f"Portada de El Carismático de Paterson, edición n.º {n}, semana del {rango_largo(d)}"
+        s = set_meta(s, "og:url", url); s = set_meta(s, "og:image", og); s = set_canonical(s, url)
+        s = set_meta(s, "og:title", tit); s = set_meta(s, "og:description", desc)
+        s = set_meta(s, "og:image:alt", alt)
+        s = set_meta(s, "twitter:title", tit, "name"); s = set_meta(s, "twitter:description", desc, "name")
+        s = set_meta(s, "twitter:image", og, "name"); s = set_meta(s, "twitter:image:alt", alt, "name")
         s = re.sub(r"<title>[^<]*</title>", f"<title>El Carismático de Paterson · Edición n.º {n} · {semana(d)}</title>", s, count=1)
         s = con_analytics(s)
         write(p, s)
@@ -144,8 +163,9 @@ def construir():
         return b
 
     d0, n0, s0 = eds[0]
+    og0 = f"/revista/{s0}/og.jpg" if os.path.isfile(os.path.join(REV, s0, "og.jpg")) else "/revista/og-portada.jpg"
     destacada = f'''<div class="rev-destacada">
-      <a class="rev-portada" href="/revista/{s0}/"><img src="/revista/og-portada.jpg" alt="Portada de El Carismático de Paterson" width="1200" height="630"></a>
+      <a class="rev-portada" href="/revista/{s0}/"><img src="{og0}" alt="Portada de El Carismático de Paterson, edición n.º {n0}" width="1200" height="630"></a>
       <div class="rev-info">
         <span class="badge-live"><span class="badge-dot"></span>Edición de esta semana</span>
         <h2>El Carismático de Paterson · Edición n.º {n0} · {semana(d0)}</h2>
@@ -185,7 +205,7 @@ def construir():
              else f"{a0.day} de {MESES[a0.month-1]} al {b0.day} de {MESES[b0.month-1]}")
     page = head(f"El Carismático de Paterson n.º {n0} · {semana(d0)} | RCC Paterson NJ",
                 f"Edición n.º {n0} de El Carismático de Paterson, revista semanal de la RCC de la Diócesis de Paterson, NJ: semana del {rango} de {b0.year}. Léala o descárguela.",
-                root="../", path="revista/index.html", og_image="revista/og-portada.jpg", extra=style) + f'''
+                root="../", path="revista/index.html", og_image=og0.lstrip("/"), extra=style) + f'''
 <header class="hero-sub">
   <div class="container">
     <div class="breadcrumb"><a href="/">Inicio</a> / Revista</div>
